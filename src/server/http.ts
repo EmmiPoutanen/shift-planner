@@ -45,38 +45,6 @@ export async function readBody(request: Request) {
   }
 }
 
-/** Record bounded error causes using metadata only; messages may contain SQL or secrets. */
-function errorDiagnostics(error: unknown) {
-  const diagnostics: { name: string; code?: string; status?: number }[] = [];
-  let cause = error;
-  for (let depth = 0; depth < 4 && cause instanceof Error; depth++) {
-    const entry: (typeof diagnostics)[number] = {
-      name: /^[A-Za-z][A-Za-z0-9]{0,63}$/.test(cause.name)
-        ? cause.name
-        : "UnknownError",
-    };
-    if (
-      "code" in cause &&
-      typeof cause.code === "string" &&
-      /^[A-Z][A-Z0-9_]{0,63}$/.test(cause.code)
-    ) {
-      entry.code = cause.code;
-    }
-    if (
-      "status" in cause &&
-      typeof cause.status === "number" &&
-      Number.isInteger(cause.status) &&
-      cause.status >= 100 &&
-      cause.status <= 599
-    ) {
-      entry.status = cause.status;
-    }
-    diagnostics.push(entry);
-    cause = cause.cause;
-  }
-  return diagnostics.length ? diagnostics : [{ name: "UnknownError" }];
-}
-
 /** Map expected failures to HTTP feedback; keep unexpected error details server-side. */
 export function errorResponse(error: unknown) {
   if (error instanceof z.ZodError) {
@@ -94,7 +62,10 @@ export function errorResponse(error: unknown) {
       },
     );
   }
-  console.error("Demo operation failed", errorDiagnostics(error));
+  console.error(
+    "Demo operation failed",
+    error instanceof Error ? error.name : "UnknownError",
+  );
   return Response.json(
     { error: "Tietoja ei voitu käsitellä. Yritä hetken kuluttua uudelleen." },
     { status: 500 },
