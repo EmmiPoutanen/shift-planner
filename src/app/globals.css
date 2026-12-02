@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Shared palette and structural sizes. Ordinary sizing uses Tailwind's scale. */
+@theme {
+  --font-sans: Arial, Helvetica, sans-serif;
+  --color-primary: #000c54;
+  --color-primary-soft: #eef1f8;
+  --color-ink: #17243c;
+  --color-heading: #26375a;
+  --color-muted: #596980;
+  --color-line: #e6e9ef;
+  --color-line-strong: #ccd5e6;
+  --color-canvas: #f8f9fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f4fa;
+  --color-surface-subtle: #fbfcfe;
+  --color-focus: #718aeb;
+  --color-success: #26765e;
+  --color-success-soft: #eaf7ed;
+  --color-success-line: #98cba8;
+  --color-warning: #9a6517;
+  --color-warning-soft: #fff6db;
+  --color-warning-line: #d7b356;
+  --color-danger: #b12f4b;
+  --color-danger-soft: #fdf0f2;
+  --color-danger-line: #e7acb9;
+
+  --shadow-card: 0 2px 6px rgb(23 36 60 / 3%);
+  --shadow-panel: -8px 0 40px rgb(23 36 60 / 8%);
+  --shadow-selected: 0 0 0 1px var(--color-focus);
+  --spacing-sidebar: 13rem;
+  --spacing-sidebar-compact: 10.5rem;
+  --spacing-sheet: 33rem;
+  --spacing-schedule: 70rem;
+  --container-workspace: 100rem;
+  --animate-shimmer: shimmer 2s infinite;
+
+  --breakpoint-wide: 1500px;
+  --breakpoint-desktop: 1190px;
+  --breakpoint-tablet: 850px;
+  --breakpoint-mobile: 500px;
+  --breakpoint-legend: 600px;
+}
+
+/* Keep the existing responsive modes and their inclusive upper bounds. */
+@custom-variant compact (@media (width <= theme(--breakpoint-desktop)));
+@custom-variant tablet-down (@media (width <= theme(--breakpoint-tablet)));
+@custom-variant phone (@media (width <= theme(--breakpoint-mobile)));
+@custom-variant legend-stack (@media (width <= theme(--breakpoint-legend)));
+
+@keyframes shimmer {
+  to {
+    background-position: -200%;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+    transition:
+      background 0.12s,
+      border-color 0.12s;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  input:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+  button:hover:not(:disabled) {
+    filter: brightness(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

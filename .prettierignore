@@ -1,0 +1,9 @@
+node_modules
+.next
+package-lock.json
+.drizzle
+playwright-report
+test-results
+data
+AGENTS.md
+docs/specs/
