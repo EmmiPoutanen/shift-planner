@@ -32,6 +32,8 @@ SQL migrations locally and on hosted Turso libSQL. Local execution uses a file;
 no Docker or database server. Hosted configuration uses a URL/token and rejects
 local files on Vercel. Migrations run explicitly, not during builds or requests.
 
+The public demo is hosted on Vercel.
+
 - `demo_sessions`: token-hash key, complete JSON-text snapshot, revision, and
   creation/expiry timestamps. SQL checks protect JSON size/validity and metadata;
   Zod/domain validation protects snapshot structure, references, and schedules.
@@ -59,4 +61,7 @@ is a hosting concern and is not yet configured or verified.
 Vitest covers domain logic and real file-backed database integration/concurrency.
 Playwright tests critical workflows in Chromium. GitHub Actions is configured for
 formatting, lint, types, tests, and build without database services or hosted secrets.
-Local checks have passed; hosted Turso/Vercel behavior and remote CI remain unverified.
+Local checks have passed. Hosted API checks passed on 2 December 2026 for session
+isolation, absence preview/save, reassignment, simulated messages, input/origin
+validation, stale-write rejection, and reset preserving expiry. Interactive browser
+verification of the hosted UI and remote CI status remain unverified.

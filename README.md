@@ -4,6 +4,8 @@ Kevyt React-pohjainen sovellus kuvitteellisen yrityksen poissaolojen hallintaan.
 
 Sovelluksessa esihenkilö voi tarkastella siivoojien työviikkoa, kirjata poissaoloja ja jakaa töitä uudelleen sopiville työntekijöille. Kaikki työntekijät, asiakkaat ja kohteet ovat kuvitteellisia.
 
+Kokeile sovellusta: <https://shift-planner-nu.vercel.app>
+
 Ratkaistava ongelma on työvuorojen hallinta esimerkiksi sairaus- ja poissaolotilanteissa. Sovelluksen avulla työvuoro voidaan helposti siirtää sopivimmalle sijaiselle. Monessa järjestelmässä parhaan työntekijän löytäminen tehtävään voi olla hankalaa.
 
 ## Toiminnallisuus
@@ -23,7 +25,7 @@ Sovelluksen arkkitehtuuri on pyritty pitämään mahdollisimman yksinkertaisena.
 
 - **React + TypeScript** – Reactilla käyttöliittymä voidaan jakaa selkeisiin komponentteihin. TypeScript tekee koodin toiminnasta ennustettavampaa ja auttaa havaitsemaan virheitä jo kehitysvaiheessa.
 - **Next.js** – Käyttöliittymä ja palvelimen rajapinta ovat samassa projektissa, joten erillistä backend-palvelua ei tarvita.
-- **Tailwind CSS + Radix UI** – Tailwind tarjoaa kevyen tyylikirjaston ilman erillsitä CSS-arkkitehtuuria. Radix tarjoaa valmiita käyttöliittymäkomponentteja, jotka tukevat saavutettavuutta.
+- **Tailwind CSS + Radix UI** – Tailwind tuo kevyen tyylikirjaston ilman erillistä CSS-arkkitehtuuria. Radix tarjoaa valmiita käyttöliittymäkomponentteja, jotka tukevat saavutettavuutta.
 - **SQLite + Drizzle ORM** – Kevyt tietokantaratkaisu, joka ei vaadi paikallisesti erillistä tietokantapalvelinta. Drizzle tarjoaa tyypitetyt tietokantakyselyt ja hallitut tietokannan rakennemuutokset. Julkaistussa demossa tietokantana voidaan käyttää Turson libSQL-tietokantaa.
 - **Zod** – Palvelimelle tulevien tietojen rakenteen tarkistaminen ennen niiden käsittelyä.
 - **Vitest + Playwright** – Vitestillä testataan sääntöjä ja tietokannan toimintaa. Playwrightilla testataan keskeisiä käyttötapauksia selaimessa.
@@ -34,6 +36,8 @@ Sovellus on toteutettu kevyellä spec-driven development -mallilla. Kehittäjä 
 
 ## Sovelluksen ajaminen
 
+Sovellus on julkaistu Vercelissä (linkki ylempänä). Jos haluat ajaa tätä lokaalisti, seuraa alla olevia ohjeita.
+
 Asennettuna tulee olla
 
 - Node.js 24 ja npm.
@@ -42,6 +46,7 @@ Kloonaa tai lataa projekti ja siirry projektikansioon.
 
 ```sh
 git clone xxx
+cd shift-planner
 ```
 
 Asenna riippuvuudet ja käynnistä sovellus:
@@ -75,7 +80,7 @@ Demon kalenteri kattaa ajanjakson 30.11.–13.12.2026. Nykyhetki on kiinnitetty 
 
 ## Testaus
 
-Koodi on formatoitu ja lintattu käyttämällä Prettier ja ESLint. Näillä varmistetaan koodin laatua, pidetään tyyli yhtenöisenä ja vähennetään syntaksi- sekä tyyppivirheitä. Lisäksi sovelluskelle on toteutettu kattavat yksikkö- ja integraatiotestit.
+Koodi on formatoitu ja lintattu käyttämällä Prettieriä ja ESLintiä. Näillä varmistetaan koodin laatua, pidetään tyyli yhtenäisenä ja vähennetään syntaksi- sekä tyylivirheitä. Tyypit tarkistetaan TypeScriptillä. Lisäksi sovellukselle on toteutettu kattavat yksikkö- ja integraatiotestit.
 
 Komentoja:
 
@@ -89,15 +94,17 @@ npm run test:e2e
 
 Selaintestit ajetaan peräkkäin. Väliaikaisen tietokannan istunnot ja istuntojen luontilaskuri tyhjennetään ennen jokaista testiä, jotta aiemmat testit eivät kuluta seuraavan testin istuntokiintiötä. Sovelluksen istuntorajoitukset ovat käytössä myös testeissä.
 
-GitHub Actions on määritetty ajamaan samat tarkistukset ja selaintestit. Automaattiset selaintestit kattavat Chromiumin; Firefoxia ja WebKitiä ei ole varmennettu.
+GitHub Actions on määritetty ajamaan samat tarkistukset ja selaintestit. Automaattiset selaintestit kattavat Chromiumin; Firefoxia ja WebKitiä ei ole varmennettu. Vercel deployment ajetaan vasta onnistuneen ci-ajon jälkeen.
 
 ## Julkaiseminen
 
-Sovellus on julkaistavissa Vercelissä hyödyntäen Turson libSQL-tietokantaa.
+Sovellus on julkaistu Vercelissä. Julkaisu hyödyntää Turson libSQL-tietokantaa.
+
+Oman/uuden julkaisuympäristön käyttöönotto:
 
 1. Luo demolle oma Turso libSQL -tietokanta.
-2. Aseta `DATABASE_URL` ja `DATABASE_AUTH_TOKEN` palvelimen ympäristömuuttujiin. Älä tallenna tunnuksia versionhallintaan.
-3. Aja `npm run db:migrate` näillä ympäristömuuttujilla ennen sovelluksen käynnistämistä.
+2. Aseta `DATABASE_URL` ja `DATABASE_AUTH_TOKEN` palvelimen ympäristömuuttujiin (.env.local). Älä tallenna tunnuksia versionhallintaan.
+3. Aja `npm run db:migrate` näillä ympäristömuuttujilla ennen sovelluksen käynnistämistä. Tämä luo tarvittavat taulut.
 4. Käytä Vercelissä Node.js 24:ää sekä komentoja `npm ci` ja `npm run build`. Käytä esikatseluissa ja testeissä erillistä tietokantaa.
 
 ## Oletukset ja rajoitukset
@@ -105,7 +112,7 @@ Sovellus on julkaistavissa Vercelissä hyödyntäen Turson libSQL-tietokantaa.
 - Demo keskittyy poissaoloihin ja töiden uudelleenjakamiseen. Se ei sisällä muuta ERP-järjestelmän kaltaista toimintaa.
 - Kuvitteelliset työntekijät, kohteet ym. on kovakoodattu repositorioon.
 - Demon nykyhetki on kiinnitetty yhteen päivään.
-- Sovellus ei toteuta tekstien lokalisointia (esim. i18n)
+- Sovellus ei toteuta tekstien lokalisointia (esim. i18n).
 - Kirjautumista ei tässä toteutettu. Sovelluksen käyttöä on rajoitettu muilla tavoin.
 - Vaikka sovellus tarjoaa käyttäjäkohtaisen sessioinnin, tässä demossa se on yritetty pitää mahdollisimman yksinkertaisena.
 - Mobiilikäyttö ei ole optimaalinen, osa toiminnoista puuttuu.

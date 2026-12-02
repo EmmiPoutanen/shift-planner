@@ -205,7 +205,7 @@ export function Workspace() {
   } else {
     title = "Tutustu demoon";
     description =
-      "Esimerkki työvuorojen hallinnasta. Voit tutustua sovellukseen joko vapaasti tai kahden alla olevan esimerkkitilanteen kautta. Sovellus demonstroi sitä, kuinka työntkeijän työvuorot voidaan jakaa uudelleen sairastumisen tai muun poissaolon vuoksi. Demossa on tilanteita, jossa uudelleenjako onnistuu, mutta myös sellaisia jossa se ei onnistu.";
+      "Esimerkki työvuorojen hallinnasta. Voit tutustua sovellukseen joko vapaasti tai kahden alla olevan esimerkkitilanteen kautta. Sovellus demonstroi sitä, kuinka työntekijän työvuorot voidaan jakaa uudelleen sairastumisen tai muun poissaolon vuoksi. Demossa on tilanteita, jossa uudelleenjako onnistuu, mutta myös sellaisia jossa se ei onnistu.";
   }
 
   return (

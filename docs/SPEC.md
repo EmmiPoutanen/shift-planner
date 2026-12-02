@@ -56,5 +56,5 @@ cleaning jobs.
 
 No employee app, payroll, customer management, real integrations, actual
 rescheduling, overnight work, shared vehicle allocation, global optimization,
-or complete employment-law validation. Local workflows are tested; public
-deployment and hosted Turso verification remain pending.
+or complete employment-law validation. The public demo is hosted on Vercel. Local workflows and the hosted API have
+been tested; interactive browser verification of the hosted UI remains pending.
