@@ -92,7 +92,7 @@ npm run test:e2e
 
 `npm run check` tarkistaa muotoilun, lint-säännöt ja tyypit, ajaa yksikkö- ja integraatiotestit sekä tekee tuotantokoosteen. Selaintestit käyttävät tuotantobuildia ja omaa väliaikaista tietokantaa, joten ne eivät muuta paikallisen demon tietoja. Yksikkötestit voi ajaa erikseen komennolla `npm run test:unit` ja integraatiotestit komennolla `npm run test:integration`.
 
-Selaintestit ajetaan peräkkäin. Väliaikaisen tietokannan istunnot ja istuntojen luontilaskuri tyhjennetään ennen jokaista testiä, jotta aiemmat testit eivät kuluta seuraavan testin istuntokiintiötä. Sovelluksen istuntorajoitukset ovat käytössä myös testeissä.
+Selaintestit ajetaan peräkkäin. Väliaikaisen tietokannan istunnot ja istuntojen luontilaskuri tyhjennetään ennen jokaista testiä, jotta aiemmat testit eivät kuluta seuraavan testin istuntokiintiötä. Tyhjennys odottaa tietokantalukon vapautumista enintään viisi sekuntia; pysyvä lukko tai muu tietokantavirhe keskeyttää testin. Sovelluksen istuntorajoitukset ovat käytössä myös testeissä.
 
 GitHub Actions on määritetty ajamaan samat tarkistukset ja selaintestit. Automaattiset selaintestit kattavat Chromiumin; Firefoxia ja WebKitiä ei ole varmennettu. Vercel deployment ajetaan vasta onnistuneen ci-ajon jälkeen.
 
