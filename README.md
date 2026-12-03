@@ -1,6 +1,6 @@
 # Shift-planner
 
-Kevyt React-pohjainen sovellus kuvitteellisen yrityksen poissaolojen hallintaan.
+Kevyt Next.js- ja React-pohjainen fullstack-sovellus kuvitteellisen yrityksen poissaolojen hallintaan.
 
 Sovelluksessa esihenkilö voi tarkastella siivoojien työviikkoa, kirjata poissaoloja ja jakaa töitä uudelleen sopiville työntekijöille. Kaikki työntekijät, asiakkaat ja kohteet ovat kuvitteellisia.
 
@@ -113,6 +113,8 @@ Oman/uuden julkaisuympäristön käyttöönotto:
 - Kuvitteelliset työntekijät, kohteet ym. on kovakoodattu repositorioon.
 - Demon nykyhetki on kiinnitetty yhteen päivään.
 - Sovellus ei toteuta tekstien lokalisointia (esim. i18n).
-- Kirjautumista ei tässä toteutettu. Sovelluksen käyttöä on rajoitettu muilla tavoin.
+- Kirjautumista/pääsynhallintaa ei tässä toteutettu.
 - Vaikka sovellus tarjoaa käyttäjäkohtaisen sessioinnin, tässä demossa se on yritetty pitää mahdollisimman yksinkertaisena.
+- Demon käyttöä on rajoitettu aktiivisten sessioiden kokonaismäärällä ja uusien sessioiden luontitiheydellä. Väärinkäyttö voisi siten tilapäisesti estää sovelluksen käytön.
+- Tietomalli on suunniteltu demokäyttöön. Demosession tila tallennetaan JSON-muotoisena relaatiotietokantaan. Tämä yksinkertaistaa sessioiden eristämistä. Tuotantototeutuksessa tietomalli suunniteltaisiin kunnolla.
 - Mobiilikäyttö ei ole optimaalinen, osa toiminnoista puuttuu.
